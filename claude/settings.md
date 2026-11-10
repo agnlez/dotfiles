@@ -8,9 +8,9 @@ Where a setting has no recorded reason, this file only says what it does. If you
 
 The default mode is `auto` (`permissions.defaultMode`). Rules are checked as deny, then ask, then allow, so an ask rule takes precedence over a broader allow rule. That's how `Bash(pnpm:*)` can be allowed while `pnpm dlx` still prompts.
 
-### Mirrored for Bash and PowerShell
+### Bash only
 
-Every `Bash(...)` allow and ask rule has a `PowerShell(...)` twin, except `lsof`. Bash rules don't apply to commands Claude Code runs through its PowerShell tool on Windows, so without the twins, the ask guardrails wouldn't cover Windows at all. Add or remove both together. See [`docs/structure.md`](../docs/structure.md) for why this file holds both OSes' rules side by side.
+The rules cover the Bash tool only. Bash rules don't apply to commands Claude Code runs through its PowerShell tool on Windows, but PowerShell isn't used with Claude Code here, so the rules don't have `PowerShell(...)` twins. If that changes, the ask rules need twins first: without them, the guardrails don't cover the PowerShell tool at all.
 
 ### Allow
 
@@ -20,7 +20,7 @@ Every `Bash(...)` allow and ask rule has a `PowerShell(...)` twin, except `lsof`
 | `git` subcommands                                                                                                                      | Day-to-day git, from status reads to commit and push. The destructive forms are in the ask list.                                                                                     |
 | `pnpm`, `npm`, `gh`                                                                                                                    | Package-manager and GitHub CLI work. The subcommands that run remote packages, publish, or write through `gh` are in the ask list.                                                   |
 | `jq`, `bat`, `eza`, `rg`, `fd`, `yq`                                                                                                   | Read-only CLI tools that [`CLAUDE.md`](CLAUDE.md) tells Claude to prefer over `cat`/`ls`/`grep`/`find`.                                                                              |
-| `lsof`                                                                                                                                 | Bash only, with no PowerShell twin.                                                                                                                                                  |
+| `lsof`                                                                                                                                 | Lists open files and the processes holding ports.                                                                                                                                                  |
 | `pnpx modern-web-guidance@latest`                                                                                                      | The `modern-web-guidance` skill runs its CLI through `pnpx` on every search. The rule matches only that package, so other `pnpx` commands still prompt.                              |
 | `mcp__plugin_context7_context7`, `mcp__plugin_figma_figma`, `mcp__playwright`, `mcp__next-devtools`, `mcp__plugin_atlassian_atlassian` | MCP servers allowed as a whole. Atlassian's write tools are re-gated in the ask list. `mcp__playwright` is the server from [`mcp-servers.json`](mcp-servers.json), not the plugin's. |
 
@@ -34,12 +34,14 @@ Every `Bash(...)` allow and ask rule has a `PowerShell(...)` twin, except `lsof`
 | `gh pr close/merge`, `gh issue close/delete`, `gh repo delete/edit`, `gh gist create`, `gh secret`                        | They're outward-facing or hard to undo.                                                                                                    |
 | `gh api` with `-X`, `--method`, `-f`, `-F`, `--field`, `--raw-field`, `--input`                                           | They turn a read into a write.                                                                                                             |
 | `pnpm dlx/create/publish`, `npm exec/x/init/create/publish`                                                               | `pnpm:*` and `npm:*` would otherwise let Claude run remote packages or publish without asking.                                             |
-| `bat`, `jq`, `yq` on anything matching `.env`                                                                             | The `.env*` deny only covers file commands Claude Code recognizes, so these catch shell reads it would miss.                               |
+| `bat`, `jq`, `yq`, `rg` on anything matching `.env`                                                                       | The `.env*` deny only covers file commands Claude Code recognizes, so these catch shell reads it would miss.                               |
+| `printenv`, `env`                                                                                                         | They dump the environment, which often holds tokens.                                                                                       |
+| `Read(~/.npmrc)`                                                                                                          | It can hold registry tokens, but also plain npm config Claude sometimes needs to read, so it asks instead of being denied.                |
 | Atlassian write tools (create/edit/transition issues, comments, Confluence content, `executeWrite`, `executeDestructive`) | They write to shared Jira and Confluence. Check the names when the plugin updates: rules naming removed tools match nothing and fail open. |
 
 ### Deny
 
-`Read(.env*)` and `Edit(.env*)` block secrets at the tool level. `Edit` rules cover every file-editing tool, `Write` included, so no `Write(...)` rule is needed. `.env.test` and `.env.test.containers` are readable through `!` exceptions inside the deny list, because a separate allow rule can't override a deny. [`rules/secrets-handling.md`](rules/secrets-handling.md) covers the secrets the deny can't see.
+`Read(.env*)` and `Edit(.env*)` block secrets at the tool level. `Edit` rules cover every file-editing tool, `Write` included, so no `Write(...)` rule is needed. `.env.test` and `.env.test.containers` are readable through `!` exceptions inside the deny list, because a separate allow rule can't override a deny. `Read` is also denied for `**/*.pem`, `**/*.key`, `~/.ssh/id_*` and `~/.aws/credentials`, which hold private keys and cloud credentials. `~/.ssh/id_*` also matches the `.pub` keys. [`rules/secrets-handling.md`](rules/secrets-handling.md) covers the secrets the deny can't see.
 
 ## Plugins and marketplaces
 

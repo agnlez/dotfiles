@@ -38,7 +38,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - It's a fragment because Windows Terminal rewrites `settings.json`. `profiles.defaults` there overrides fragments, so `colorScheme` and `font` have to stay out of it
 
 - `git/.gitconfig.macos` and `git/.gitconfig.windows`: per-OS git config, linked to `~/.gitconfig.os` and included before `~/.gitconfig.local`. macOS holds 1Password's `op-ssh-sign` path. Windows calls `op-ssh-sign.exe` by name (on `PATH` through its app execution alias) and uses Windows' OpenSSH (`core.sshCommand`) so git reaches 1Password's agent pipe. It also sets `core.autocrlf=input`, `core.symlinks` and `core.longpaths`. `install.sh` links the macOS file. **On the Mac, rerun `./install.sh` after pulling**: without `~/.gitconfig.os`, git has no signing program and signed commits fail
-- `claude/settings.json`: `PowerShell(...)` counterparts of every `Bash(...)` allow and ask rule (except `lsof`), since Bash rules don't apply to the PowerShell tool on Windows. Without them, the `ask` guardrails (force push, `reset --hard`, `gh api` writes) didn't cover PowerShell commands
 - `git/.gitignore_global`: ignore `Thumbs.db` and `desktop.ini`, Windows Explorer's metadata files
 - `.gitattributes`: check out every file with LF on all OSes (CRLF for `.cmd`/`.bat`), overriding Git for Windows' system-wide `core.autocrlf=true`, which left shell scripts like `claude/statusline.sh` with CRLF endings that bash can't run
 - `docs/adr/`: adopt ADRs (`0001`) and record the decision to support macOS and Windows from one repo with one directory per tool and one installer per OS (`0002`)
@@ -68,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `claude/settings.json`: `deny` also covers `*.pem`, `*.key`, `~/.ssh/id_*` and `~/.aws/credentials`. `ask` also covers reading `~/.npmrc` (it holds registry tokens next to plain config), `rg` on a `.env*` path and environment dumps (`printenv`, `env`)
 - `README.md`: reorganize by OS.
   - Install has macOS and Windows subsections, plus a note that both installers are safe to rerun and should be rerun after pulling.
   - After install covers both OSes first (1Password, git identity with a per-OS way to list the agent's keys, MCP servers, apps), then macOS-only steps (Podman, Logitech mouse) and Windows-only ones (Windows Terminal).
