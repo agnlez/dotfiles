@@ -79,6 +79,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- `claude/settings.json`: the `superpowers` plugin, and `docs/superpowers/` from `git/.gitignore_global`, which only existed for its specs and plans
 - `.pre-commit-config.yaml`: drop the `claude/skills/devstack-sync/` exclude, which never applied because the directory is gitignored
 - `git/.gitconfig`: drop `rebase.gpgsign`, which isn't a git setting (rebased commits are already signed through `commit.gpgsign`)
 - `atuin/config.toml`: drop `[sync] records`, which atuin 18.23 no longer reads

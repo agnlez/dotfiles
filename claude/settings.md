@@ -47,7 +47,7 @@ The rules cover the Bash tool only. Bash rules don't apply to commands Claude Co
 
 | Plugin                                                               | State    | Why                                                                                                                                                  |
 | -------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `superpowers`, `context7`, `security-guidance`, `figma`, `atlassian` | Enabled  | From the official marketplace. `context7` backs [`rules/knowledge-freshness.md`](rules/knowledge-freshness.md).                                      |
+| `context7`, `security-guidance`, `figma`, `atlassian`                | Enabled  | From the official marketplace. `context7` backs [`rules/knowledge-freshness.md`](rules/knowledge-freshness.md).                                      |
 | `vizz-core`, `vizz-maps`                                             | Enabled  | Vizzuality's shared standards and react-map-gl patterns, from the `vizzuality` marketplace (`autoUpdate: true`, so they stay current without pulls). |
 | `playwright`                                                         | Disabled | Its `npx` command can't take `--prefix`, so it fails in projects that pin pnpm through `devEngines`. The server in `mcp-servers.json` replaces it.   |
 
