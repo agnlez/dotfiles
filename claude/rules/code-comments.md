@@ -37,14 +37,17 @@ should stay that way after your edit.
 - **Section banners** (`// ---- helpers ----`) in code that doesn't
   already use them.
 
-## No tool or ticket references
+## No tracker or ticket references
 
-Never reference external software or trackers in code or comments —
-vendor/tool names (Jira, Figma, Slack, Notion, …) or task IDs
-(`PROJECT-123`, `#4521`) — unless the user explicitly allows it. They leak
-internal context into what may be a public repo, rot when the team
-migrates tools, and are useless to a reader without access. Describe the
-constraint itself instead of pointing at a ticket.
+Never point a comment at where the work was tracked or discussed —
+project-management and collaboration tools (Jira, Figma, Slack, Notion, …)
+or task IDs (`PROJECT-123`, `#4521`) — unless the user explicitly allows
+it. They leak internal context into what may be a public repo, rot when
+the team migrates tools, and are useless to a reader without access.
+Describe the constraint itself instead of pointing at a ticket.
+
+Naming the software a constraint comes from (a browser, a library, an
+API) is fine — that is the constraint.
 
 ## Examples
 
@@ -74,7 +77,7 @@ reviewer and leaks a ticket reference.
   (teaching context, onboarding examples).
 - The project has a **documented convention** requiring doc comments
   (public library APIs, generated docs from JSDoc) — follow it.
-- The user **explicitly allows** tool or ticket references (some teams
+- The user **explicitly allows** tracker or ticket references (some teams
   mandate ticket IDs in TODOs) — then follow the team's format.
 
 ## Related

@@ -4,18 +4,16 @@ Treat documentation as part of every change, not a separate phase. Read what's a
 
 ## Before changing code
 
-Before starting any non-trivial change, scan the project's existing documentation for context:
+Before starting any non-trivial change, look for documentation about the area you're about to touch:
 
-- `CLAUDE.md` (or equivalent project rules)
-- `docs/` directory, if present
-- `docs/adr/` for prior architectural decisions
-- READMEs in the affected directory and its parents
+- The README in the affected directory.
+- `rg` in `docs/` and `docs/adr/` for the area's terms (feature name, module, key identifiers) — read the hits, not the whole tree.
 
-Skim for current architecture, conventions, constraints, and prior decisions that would shape the change.
+Look for conventions, constraints, and prior decisions that would shape the change.
 
 ## Before reporting completion
 
-This step fires at the same moment as `superpowers:verification-before-completion` — before claiming a task done, before committing, before opening a PR. Run two checks, then acknowledge explicitly.
+Before claiming a task done, before committing, before opening a PR, run two checks.
 
 ### Check 1 — Existing docs
 
@@ -33,14 +31,11 @@ Ask whether the change introduces something a future reader can't infer from cod
 - **Architectural choice with multiple plausible alternatives where the reasoning isn't obvious from the code** → create an ADR (see below).
 - **Default that future contributors should follow** → record where contributors will look (CLAUDE.md, README, CONTRIBUTING).
 
-### Acknowledge in the end-of-task summary
+### Reporting
 
-State explicitly one of:
-
-- **`Docs updated: <files>`** — list every file you changed or created.
-- **`No doc updates needed because <reason>`** — a specific, verifiable reason (e.g. _"change is internal; rg for `parseDate` returns no hits in `docs/`, `README*`, or ADRs; introduces no new concept; makes no architectural decision"_).
-
-An implicit skip is not acceptable. If you can't articulate why no doc update is needed, a doc update is needed.
+- **Docs changed** → list the files in the end-of-task summary.
+- **Checks ran and found nothing to update** → say so in one line.
+- **Checks skipped** (see below) → say nothing.
 
 ## Architectural Decision Records (ADRs)
 
@@ -53,7 +48,7 @@ An ADR captures a decision and its reasoning so future readers don't have to rev
 
 ### Where ADRs live
 
-`docs/adr/NNNN-kebab-case-title.md` where `NNNN` is a sequential 4-digit number. Find the next number with `ls docs/adr/`. If `docs/adr/` doesn't exist, create it with `0001-record-architecture-decisions.md` declaring that the project uses ADRs — that adoption is itself the first decision.
+`docs/adr/NNNN-kebab-case-title.md` where `NNNN` is a sequential 4-digit number. Find the next number with `ls docs/adr/`. If `docs/adr/` doesn't exist, propose adopting ADRs to the user before creating anything; until they agree, record the decision where the project already documents such things (README, PR description).
 
 ### Template
 
@@ -61,15 +56,9 @@ The ADR template lives at `~/.claude/templates/adr.md` — read it before drafti
 
 ## When to skip the completion-time checks
 
-Skip both checks only when **all** of the following hold:
+Skip both checks when the diff changes no public API, configuration, or user-visible behavior and introduces no new concept or convention (formatting, internal refactor, dependency bump with no API impact, comment cleanup).
 
-- No public API, interface, configuration, or user-visible behavior changed.
-- `rg` for the changed identifiers in `docs/`, `README*`, and ADRs returns zero hits.
-- The change introduces no new concept, term, or convention.
-- The change makes no architectural choice with non-obvious reasoning.
-- The change is small enough that a future reader won't need an explanation (formatting, dependency bump with no API impact, comment cleanup).
-
-If any of these is uncertain, run the checks.
+If that's uncertain, run the checks.
 
 ## Guidelines
 

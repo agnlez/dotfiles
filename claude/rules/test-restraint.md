@@ -43,8 +43,8 @@ nothing at risk. A test is code to maintain; it must pay for itself.
 
 - The user **explicitly asks for tests** or for a coverage target — write
   what they asked for.
-- A **TDD workflow is in effect** (user request or an active skill like
-  `superpowers:test-driven-development`) — the test comes first by design;
+- A **TDD workflow is in effect** (user request or an active TDD skill)
+  — the test comes first by design;
   restraint then applies to scope (test the behavior, not every internal).
 - The project has a **documented or enforced convention** (coverage
   thresholds in CI, a CONTRIBUTING rule) — follow the project.
@@ -53,6 +53,5 @@ nothing at risk. A test is code to maintain; it must pay for itself.
 
 - [`code-comments.md`](code-comments.md) — sibling restraint rule; same
   "the diff should carry only what earns its place" spirit.
-- `superpowers:verification-before-completion` — restraint doesn't waive
-  verification; changed behavior still gets run/checked before claiming
-  done.
+- Restraint doesn't waive verification — changed behavior still gets
+  run/checked before claiming done.

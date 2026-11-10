@@ -231,7 +231,7 @@ gh pr checks "$PR_URL" --watch
 **When the background watch exits:**
 
 - All checks green → note it to the user at the next natural moment.
-- Any check failed → fetch the failing job's log (`gh run view <run-id> --log-failed`), surface the failure, and resolve it. For long logs, hand the reading to a subagent and keep only its summary. Backgrounding the watch defers the verification; it does not waive it — a green CI run is still part of "PR ready for review" (`superpowers:verification-before-completion`). The task the PR belongs to is not done while its CI is red or unreported.
+- Any check failed → fetch the failing job's log (`gh run view <run-id> --log-failed`), surface the failure, and resolve it. For long logs, hand the reading to a subagent and keep only its summary. Backgrounding the watch defers the verification; it does not waive it — a green CI run is still part of "PR ready for review". The task the PR belongs to is not done while its CI is red or unreported.
 - Still "no checks reported" after the two-minute wait → the repo runs no CI for this PR; tell the user and treat the watch as done.
 
 If the runtime can't run commands in the background, run the watch in the foreground as a last resort.
@@ -259,4 +259,3 @@ If the runtime can't run commands in the background, run the watch in the foregr
 
 - `commit-messages.md` — commit subject format, type semantics, body discipline.
 - `documentation-driven-development.md` — doc reconciliation gate before claiming the PR ready.
-- `superpowers:verification-before-completion` — final verification at end-of-task; CI watch in step 8 is part of this.

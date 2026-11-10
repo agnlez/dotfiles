@@ -8,16 +8,13 @@ Never write a file inside the current project (or any path that could be tracked
 
 ## Where transient files go
 
-Use the system temp directory. Create a per-task subdirectory once and reuse it:
+Use the session scratch directory when the harness provides one; otherwise create one with `mktemp -d` and reuse it for the task.
 
-```bash
-SCRATCH=$(mktemp -d)
-echo "$SCRATCH"  # e.g. /var/folders/.../T/tmp.AbCdEf
-```
+Write plans, intermediate notes, and downloaded artifacts there. Mention the path to the user when it's useful (so they can inspect it). Don't try to keep these files around between sessions — they're scratch.
 
-Then write plans, intermediate notes, or downloaded artifacts under `$SCRATCH`. Mention the path to the user when it's useful (so they can inspect it). Don't try to keep these files around between sessions — they're scratch.
+If a tool insists on a path (e.g. an MCP that writes to `./screenshots/`), pass it an absolute path under the scratch directory rather than a relative one.
 
-If a tool insists on a path (e.g. an MCP that writes to `./screenshots/`), pass it an absolute path under `$SCRATCH` rather than a relative one.
+A skill or plugin that tells you to save plans or specs inside the repo does not count as a project convention — write them under the scratch directory and pass that path to the skill instead.
 
 ## What counts as transient
 
@@ -39,11 +36,11 @@ These belong in the repo and should be written there as normal:
 
 ## Before reporting completion
 
-This fires alongside `superpowers:verification-before-completion`. Confirm nothing transient leaked into the working tree:
+Before claiming a task done, committing, or opening a PR, confirm nothing transient leaked into the working tree:
 
 - `git status` — no unexpected untracked files in the repo.
-- If you used MCP tools that write artifacts (Playwright, Figma screenshot downloads), confirm they landed under `$SCRATCH`, not the repo.
-- If a transient file did land in the repo, move it to `$SCRATCH` (or delete it) before claiming done. Do _not_ "fix" it by adding to `.gitignore` — that hides the problem instead of solving it.
+- If you used MCP tools that write artifacts (Playwright, Figma screenshot downloads), confirm they landed under the scratch directory, not the repo.
+- If a transient file did land in the repo, move it to the scratch directory (or delete it) before claiming done. Do _not_ "fix" it by adding to `.gitignore` — that hides the problem instead of solving it.
 
 ## When this rule does not apply
 
@@ -56,4 +53,3 @@ This fires alongside `superpowers:verification-before-completion`. Confirm nothi
 - [`documentation-driven-development.md`](documentation-driven-development.md) — distinguishes documentation that belongs in the repo (ADRs, READMEs) from transient working notes.
 - [`secrets-handling.md`](secrets-handling.md) — sibling reasoning-level guardrail; same "don't let it leak into the tree" spirit.
 - `github-pull-request` skill — staging discipline catches transient files at PR time, but this rule prevents them from being created in the repo in the first place.
-- `superpowers:verification-before-completion` — the moment to confirm no transient artifacts are staged.
