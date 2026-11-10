@@ -67,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `claude/rules/setup.md` → `claude/skills/js-project-setup/SKILL.md`: the greenfield JS/TS defaults are now a skill, loaded only when a project is being scaffolded instead of in every session
 - `claude/settings.json`: `deny` also covers `*.pem`, `*.key`, `~/.ssh/id_*` and `~/.aws/credentials`. `ask` also covers reading `~/.npmrc` (it holds registry tokens next to plain config), `rg` on a `.env*` path and environment dumps (`printenv`, `env`)
 - `README.md`: reorganize by OS.
   - Install has macOS and Windows subsections, plus a note that both installers are safe to rerun and should be rerun after pulling.

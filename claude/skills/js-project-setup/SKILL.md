@@ -1,4 +1,9 @@
-# Setup defaults
+---
+name: js-project-setup
+description: Use when starting a greenfield JS/TS project — scaffolding a new app, package or repo with no existing package.json, or an explicit request to start from scratch. Provides the default toolchain (pnpm, Node LTS via fnm, oxlint, oxfmt, prek, Vitest) and how to pin and configure each. Not for existing projects.
+---
+
+# JS/TS project setup
 
 When starting a greenfield JS/TS project — no existing `package.json`, or an explicit request to start from scratch — use the following defaults unless the user specifies otherwise. In existing projects, follow what the project already uses; don't migrate established choices to match these defaults.
 
@@ -35,7 +40,7 @@ If a higher-priority instruction (managed CLAUDE.md, project conventions, explic
 - **Vitest** as the default runner.
 - Colocate `*.test.ts` next to the code they cover. Add a `vitest.config.ts` only when defaults aren't enough (custom resolve, jsdom environment, coverage thresholds).
 
-## When this rule does not apply
+## When this skill does not apply
 
 - The project already has tooling — follow the project's lockfile, scripts, and config. Don't migrate.
 - The project pins Node via `.nvmrc` instead of `.node-version` — read from `.nvmrc`, don't add a duplicate `.node-version` file. Drive with fnm either way (it reads both).

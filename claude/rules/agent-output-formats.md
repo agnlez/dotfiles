@@ -66,5 +66,5 @@ them as defined (`pnpm lint`, prek hooks) without injecting flags.
 
 - [`knowledge-freshness.md`](knowledge-freshness.md) — verify flag
   support with `--help` when the installed version is in doubt.
-- [`setup.md`](setup.md) — oxlint/Vitest are the greenfield defaults;
+- `js-project-setup` skill — oxlint/Vitest are the greenfield defaults;
   this rule governs how Claude invokes them day-to-day.
