@@ -86,6 +86,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- `claude/settings.json`: the `pnpx modern-web-guidance@latest` allow rule, and its `claude/skills/modern-web-guidance` link from `.gitignore`. The skill is no longer installed globally; projects that use it install it with the `skills` CLI and allowlist its CLI in their own settings
 - `claude/rules/barrel-files.md` and `claude/rules/esm-exports.md`: the two JS/TS import and export rules, dropped for now. Their examples contradicted each other, and a linter can only enforce part of them
 - `claude/settings.json`: the `superpowers` plugin, and `docs/superpowers/` from `git/.gitignore_global`, which only existed for its specs and plans
 - `.pre-commit-config.yaml`: drop the `claude/skills/devstack-sync/` exclude, which never applied because the directory is gitignored

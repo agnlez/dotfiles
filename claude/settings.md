@@ -20,8 +20,7 @@ The rules cover the Bash tool only. Bash rules don't apply to commands Claude Co
 | `git` subcommands                                                                                                                      | Day-to-day git, from status reads to commit and push. The destructive forms are in the ask list.                                                                                     |
 | `pnpm`, `npm`, `gh`                                                                                                                    | Package-manager and GitHub CLI work. The subcommands that run remote packages, publish, or write through `gh` are in the ask list.                                                   |
 | `jq`, `bat`, `eza`, `rg`, `fd`, `yq`                                                                                                   | Read-only CLI tools that [`CLAUDE.md`](CLAUDE.md) tells Claude to prefer over `cat`/`ls`/`grep`/`find`.                                                                              |
-| `lsof`                                                                                                                                 | Lists open files and the processes holding ports.                                                                                                                                                  |
-| `pnpx modern-web-guidance@latest`                                                                                                      | The `modern-web-guidance` skill runs its CLI through `pnpx` on every search. The rule matches only that package, so other `pnpx` commands still prompt.                              |
+| `lsof`                                                                                                                                 | Lists open files and the processes holding ports.                                                                                                                                    |
 | `mcp__plugin_context7_context7`, `mcp__plugin_figma_figma`, `mcp__playwright`, `mcp__next-devtools`, `mcp__plugin_atlassian_atlassian` | MCP servers allowed as a whole. Atlassian's write tools are re-gated in the ask list. `mcp__playwright` is the server from [`mcp-servers.json`](mcp-servers.json), not the plugin's. |
 
 `node`, `npx`, and `curl` are intentionally not allowed: they run arbitrary code or reach the network, so they go through the prompt.
@@ -36,7 +35,7 @@ The rules cover the Bash tool only. Bash rules don't apply to commands Claude Co
 | `pnpm dlx/create/publish`, `npm exec/x/init/create/publish`                                                               | `pnpm:*` and `npm:*` would otherwise let Claude run remote packages or publish without asking.                                             |
 | `bat`, `jq`, `yq`, `rg` on anything matching `.env`                                                                       | The `.env*` deny only covers file commands Claude Code recognizes, so these catch shell reads it would miss.                               |
 | `printenv`, `env`                                                                                                         | They dump the environment, which often holds tokens.                                                                                       |
-| `Read(~/.npmrc)`                                                                                                          | It can hold registry tokens, but also plain npm config Claude sometimes needs to read, so it asks instead of being denied.                |
+| `Read(~/.npmrc)`                                                                                                          | It can hold registry tokens, but also plain npm config Claude sometimes needs to read, so it asks instead of being denied.                 |
 | Atlassian write tools (create/edit/transition issues, comments, Confluence content, `executeWrite`, `executeDestructive`) | They write to shared Jira and Confluence. Check the names when the plugin updates: rules naming removed tools match nothing and fail open. |
 
 ### Deny
@@ -45,11 +44,11 @@ The rules cover the Bash tool only. Bash rules don't apply to commands Claude Co
 
 ## Plugins and marketplaces
 
-| Plugin                                                               | State    | Why                                                                                                                                                  |
-| -------------------------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `context7`, `security-guidance`, `figma`, `atlassian`                | Enabled  | From the official marketplace. `context7` backs [`rules/knowledge-freshness.md`](rules/knowledge-freshness.md).                                      |
-| `vizz-core`, `vizz-maps`                                             | Enabled  | Vizzuality's shared standards and react-map-gl patterns, from the `vizzuality` marketplace (`autoUpdate: true`, so they stay current without pulls). |
-| `playwright`                                                         | Disabled | Its `npx` command can't take `--prefix`, so it fails in projects that pin pnpm through `devEngines`. The server in `mcp-servers.json` replaces it.   |
+| Plugin                                                | State    | Why                                                                                                                                                  |
+| ----------------------------------------------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `context7`, `security-guidance`, `figma`, `atlassian` | Enabled  | From the official marketplace. `context7` backs [`rules/knowledge-freshness.md`](rules/knowledge-freshness.md).                                      |
+| `vizz-core`, `vizz-maps`                              | Enabled  | Vizzuality's shared standards and react-map-gl patterns, from the `vizzuality` marketplace (`autoUpdate: true`, so they stay current without pulls). |
+| `playwright`                                          | Disabled | Its `npx` command can't take `--prefix`, so it fails in projects that pin pnpm through `devEngines`. The server in `mcp-servers.json` replaces it.   |
 
 ## Hooks
 
