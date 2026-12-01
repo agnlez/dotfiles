@@ -10,12 +10,7 @@ desktop.ini
 .gitconfig.local
 
 # AI
-CLAUDE.md
-AGENTS.md
-skills-lock.json
-.claude/
-.agents/
-.mcp.json
+**/.claude/*.local.json
+.claude/worktrees/
+CLAUDE.local.md
 .playwright-mcp/
-.github/copilot-instructions.md
-.github/instructions/

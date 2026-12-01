@@ -67,6 +67,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `git/.gitignore_global`: stop ignoring `CLAUDE.md`, `AGENTS.md`, `skills-lock.json`, `.claude/`, `.agents/`, `.mcp.json` and the Copilot instruction paths, so projects can track shared agent config such as the Claude setup synced from the team standards repo. Only personal or generated files stay ignored: `**/.claude/*.local.json` (nested too, so Claude Code doesn't append its own rule to this file), `.claude/worktrees/`, `CLAUDE.local.md` and `.playwright-mcp/`
 - `claude/rules/secrets-handling.md`: cut down to the behavior no permission can enforce. It no longer lists secret prefixes or describes `settings.json`, it stops suggesting commands that print part of a value, and it adds "never put a value in a command" and "never read `.env*` indirectly". `pk_live_` is no longer listed as both secret and public
 - `claude/rules/code-comments.md`: the ban on tool references is narrowed to trackers and collaboration tools (Jira, Figma, Slack, …) and ticket IDs in comments. Naming the browser, library or API a constraint comes from is explicitly fine, as the rule's own example already did
 - `claude/rules/transient-artifacts.md`: points at the session scratch directory instead of a hand-made `mktemp -d` one, says that a skill asking to save plans in the repo is not a project convention, and describes its completion check by moment instead of by a plugin skill name
