@@ -56,7 +56,5 @@ jobs:
         with:
           persist-credentials: false
 
-      # Our own scripts only: the vendored skill scripts under claude/skills/
-      # are kept as upstream ships them.
       - name: Run shellcheck
         run: shellcheck install.sh claude/statusline.sh bin/docker

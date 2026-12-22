@@ -144,6 +144,22 @@ else
   warn "claude isn't on PATH yet, skipping MCP servers."
 fi
 
+# Third-party skills are pinned in skills-lock.json instead of tracked. The
+# skills CLI only restores project lockfiles, so the home directory acts as the
+# project: its .agents/skills and .claude/skills are the global ones.
+link_file "$DOTFILES/claude/skills-lock.json" "$HOME/skills-lock.json"
+skills_ok=true
+if ! command -v npx &>/dev/null && command -v fnm &>/dev/null; then
+  eval "$(fnm env --shell bash)"
+fi
+if command -v npx &>/dev/null; then
+  info "Installing Claude Code skills..."
+  (cd "$HOME" && npx -y skills install -a claude-code --frozen-lockfile) || skills_ok=false
+else
+  skills_ok=false
+  warn "npx isn't on PATH yet, skipping skills."
+fi
+
 # The skills CLI's relative links break because ~/.claude/skills points into
 # this repo. Tracked skills of the same name are left alone.
 for skill in "$HOME"/.agents/skills/*/; do
@@ -159,5 +175,6 @@ success "Done! Open a new terminal to load the updated config."
 echo ""
 $brew_ok || warn "brew bundle failed: fix the errors above and rerun ./install.sh."
 $mcp_ok || warn "Some MCP servers weren't registered: fix the errors above and rerun ./install.sh."
+$skills_ok || warn "Some skills weren't installed: fix the errors above and rerun ./install.sh."
 warn "Edit ~/.gitconfig.local with your git identity and signing key."
 warn "Commits are signed: set up the 1Password SSH agent and ~/.config/git/allowed_signers before committing."

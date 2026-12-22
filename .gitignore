@@ -7,6 +7,8 @@ claude/skills/devstack-sync/
 claude/skills/synced/
 claude/skills/.trash/
 claude/skills/find-skills
+claude/skills/mole
 claude/skills/orca-cli
 claude/skills/orchestration
+claude/skills/use-railway
 claude/settings.json.bak
