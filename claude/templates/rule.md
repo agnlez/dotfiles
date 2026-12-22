@@ -1,78 +1,23 @@
 ---
-# Optional. Add only when this rule should load conditionally for specific
-# file types. Without `paths:`, the rule loads in every Claude Code session.
+# Optional. Add only when the rule applies to specific file types. Without
+# `paths:`, the rule loads in every Claude Code session, in every project.
 # paths:
 #   - "**/*.{js,jsx,ts,tsx,mjs,mts}"
 ---
 
-# <Rule title — sentence case, matches the filename>
+# <Rule title: sentence case, matches the filename>
 
-**<Bold imperative lead.>** One sentence stating the rule. Follow with one
-or two sentences of context: why this matters, what gap it fills, when it
-fires.
+<The rule in one plain sentence, with the reason. The reason tells Claude where the rule stops applying, so it replaces most lists of exceptions.>
 
-<!-- Alternative lead shape: a short context paragraph that ends with the
-imperative, followed by an explicit `## Hard rule` section. Use this when
-the rule is a reasoning-level guardrail rather than a pattern to recognize
-(see `knowledge-freshness.md`, `secrets-handling.md`). -->
+- <Only what Claude can't infer: your preference, a constraint, an exact command.>
+- <Exceptions that the reason doesn't already make obvious.>
 
-## <Body section heading>
+<!--
+Before adding a rule, check that it isn't:
+- something Claude already does without being told
+- something a linter, hook or permission rule can enforce
+- a procedure for one kind of task, which belongs in a skill
 
-The substantive guidance. Pick the shape that fits the rule:
-
-- **Rationale** (`## Why <X>`) — bulleted reasons the default is what it is.
-- **Workflow** (`## Before X` / `## Before reporting completion`) — for
-  procedural rules with discrete checkpoints.
-- **Taxonomy table** — when the rule classifies things (types, severities,
-  verification sources).
-- **Concrete bulleted guidance** — for everything else.
-
-Add as many H2 sections as the rule needs. Keep them focused — one concern
-per section. If a section grows past ~30 lines, consider splitting.
-
-## Examples
-
-Use `✅` / `❌` subheadings to show good and bad cases. Keep snippets
-minimal — just enough to make the contrast obvious.
-
-### ✅ <What's right>
-
-```ts
-// minimal example
-```
-
-### ❌ <What's wrong>
-
-```ts
-// minimal counter-example
-```
-
-Brief prose under each example explaining _why_ it's right or wrong, when
-the contrast isn't self-evident.
-
-<!-- Examples are strongly preferred when the rule is enforced by
-recognizing patterns. Skip when the rule is purely procedural. -->
-
-## When this rule does not apply
-
-Explicit skip conditions. Vague skips invite drift — be specific:
-
-- The project has a **documented or strictly-enforced** different convention.
-- The user explicitly asks for something else.
-- A higher-priority instruction overrides this one — flag the substitution
-  to the user.
-- <Domain-specific carve-out, e.g. "test-fixture values clearly marked as
-  fake">.
-
-If there are no legitimate carve-outs, say so explicitly.
-
-## Related
-
-- [`<sibling-rule>.md`](<sibling-rule>.md) — what it covers and how it
-  complements this one.
-- `<skill-name>` skill — pointer to an invokable workflow.
-- [`~/.claude/templates/<name>.md`](../templates/<name>.md) — reusable
-  artifact this rule references.
-
-<!-- Optional. Include when sibling rules, skills, or templates extend or
-complement this rule. -->
+Write it at normal volume: no ALL CAPS, "never" only for real constraints.
+Add an example only to pin an exact format. Aim for under 25 lines.
+-->

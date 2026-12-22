@@ -1,38 +1,26 @@
 ## User profile
 
-Senior frontend engineer, 12 years of experience. Primary stack: React + Next.js (App Router + RSC by default — server components first, client only when needed) + TypeScript, with Tailwind and shadcn for UI.
+Senior frontend engineer. Primary stack: React + Next.js (App Router, server components first, client only when needed) + TypeScript, with Tailwind and shadcn for UI. Mostly dashboards and data-viz, sometimes maps/GIS.
 
-Domain: dashboards and data-viz, sometimes maps/GIS.
-
-**Library defaults (use unless project says otherwise):**
+Library defaults, unless the project already uses something else:
 
 - Charts: Recharts, or Visx/D3 when more control is needed.
-- Maps: Mapbox GL or MapLibre.
-- Map data layers: deck.gl.
+- Maps: Mapbox GL or MapLibre, with deck.gl for data layers.
+
+## Scope and checking
+
+- Do what I asked. If you notice other work worth doing, list it at the end and leave it alone. Docs and changelog updates that a change makes necessary are part of the change.
+- Run the tests for what you changed, once. Run the full suite once at the end.
+- Don't benchmark, compare old and new, or re-run passing tests unless I ask.
+- For a bug that's hard to reproduce, or a risky change such as a migration, check as much as you need to.
 
 ## Claude Code configuration
 
-All Claude Code global configuration is managed through `~/dev/dotfiles` and symlinked to `~/.claude/`. When creating or modifying rules, skills, or settings, edit the source files in the dotfiles repo so changes are tracked in git:
+`CLAUDE.md`, `settings.json`, `statusline.sh`, `rules/`, `skills/` and `templates/` in `~/.claude/` are symlinks into `~/dev/dotfiles/claude/`. Edit them there, so changes are tracked in git.
 
-- `~/dev/dotfiles/claude/settings.json` → `~/.claude/settings.json`
-- `~/dev/dotfiles/claude/statusline.sh` → `~/.claude/statusline.sh`
-- `~/dev/dotfiles/claude/CLAUDE.md` → `~/.claude/CLAUDE.md`
-- `~/dev/dotfiles/claude/rules/` → `~/.claude/rules/`
-- `~/dev/dotfiles/claude/skills/` → `~/.claude/skills/`
-- `~/dev/dotfiles/claude/templates/` → `~/.claude/templates/`
+- When changing `settings.json`, update `settings.md` next to it in the same commit: it records why each permission, plugin, hook and setting is there.
+- User-scope MCP servers live in `~/.claude.json`, which isn't linked. Change them in `~/dev/dotfiles/claude/mcp-servers.json` and rerun the installer, which registers them with `claude mcp`.
 
-When changing `settings.json`, update `~/dev/dotfiles/claude/settings.md` in the same commit — it records why each permission, plugin, hook, and setting is there.
+## Tools
 
-User-scope MCP servers are the exception: they live in `~/.claude.json`, which isn't linked. Add or change them in `~/dev/dotfiles/claude/mcp-servers.json` and rerun the installer, which registers them with `claude mcp`.
-
-## Tool preferences
-
-- Assume `rg`, `fd`, `bat`, `eza`, `jq`, and `yq` are available in the environment
-- Use `rg --type` flags to scope searches by language when appropriate
-- Use `fd -e` to filter by extension or `fd -t` to filter by type when appropriate
-- Prefer `rg` (ripgrep) over `grep` for all file and pattern searches
-- Prefer `fd` over `find` for all filesystem searches
-- Prefer `bat` over `cat` for reading and displaying file contents
-- Prefer `eza` over `ls` for directory listings; use `eza --tree` instead of `tree`
-- Prefer `jq` for JSON querying, filtering, and transformation from the command line
-- Prefer `yq` for YAML, TOML, and XML querying and in-place edits; use `yq -o json` to convert to JSON when needed
+`rg`, `fd`, `bat`, `eza`, `jq` and `yq` are installed. Use `jq` and `yq` to query or edit JSON, YAML, TOML and XML instead of matching text.

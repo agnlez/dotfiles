@@ -9,6 +9,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `claude/CLAUDE.md`: a "Scope and checking" section that keeps Claude to the request and caps routine test runs, since Opus 5.6 runs more checks by default
+- `CLAUDE.md`: the command that runs this repo's checks
+- `claude/settings.json`: `ask` also covers the claude.ai Atlassian connector's write tools, `git stash drop/clear`, `git restore`, `git checkout .`, and every form of `git clean` and `git reset --hard`. The Atlassian rules only named the plugin's tools, so writes through the connector ran unprompted
+- `.gitignore`: the machine-local Orca skill links, and `claude/settings.json.bak`
 - `claude/settings.md`: the rationale for every permission group, plugin, hook, and session setting in `claude/settings.json`, which can't hold comments. Reasons come from this changelog and commit bodies; settings with no recorded reason say only what they do. `claude/CLAUDE.md` asks for it to be updated alongside `settings.json`, and `claude/README.md` and `docs/structure.md` link to it
 - `claude/mcp-servers.json`: the user-scope MCP servers (Chrome DevTools, Next.js DevTools, Playwright, Railway). `install.sh` and `install.ps1` register each one with `claude mcp`, replacing any existing server of the same name, since `~/.claude.json` is runtime state and can't be tracked. The README's manual `claude mcp add` steps are gone.
 - `install.sh` and `install.ps1` link each global skill in `~/.agents/skills` (installed with `npx skills add -g`) into `~/.claude/skills` by absolute path, replacing the `skills` CLI's relative links, which break because `~/.claude/skills` points into this repo. Skills tracked in `claude/skills/` under the same name are left alone.
@@ -67,6 +71,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `claude/CLAUDE.md` and `claude/rules/`: cut to what Claude can't infer, written as plain sentences with their reasons, for Opus 5.6. Examples, skip lists, and cross-links between files that always load together are gone. `secrets-handling.md` and `dependency-management.md` are unchanged
+- `claude/templates/rule.md`: a short scaffold that asks whether the rule is needed, replacing the sectioned one that made every rule long
+- `claude/skills/github-pull-request/SKILL.md`: rewritten without the flowchart and the repeated mistakes table. It asks before renaming a pushed branch, as `branch-names.md` does, and uses placeholders instead of shell variables, which don't survive between Bash calls
+- `claude/settings.json`: `allow` no longer covers `git push`, `branch`, `checkout`, `stash`, `rebase` and `config`, `pnpm`, `npm`, `gh` or `fd`. An allow rule skips auto mode's classifier, and these can lose work, publish it or run arbitrary code
 - `git/.gitignore_global`: stop ignoring `CLAUDE.md`, `AGENTS.md`, `skills-lock.json`, `.claude/`, `.agents/`, `.mcp.json` and the Copilot instruction paths, so projects can track shared agent config such as the Claude setup synced from the team standards repo. Only personal or generated files stay ignored: `**/.claude/*.local.json` (nested too, so Claude Code doesn't append its own rule to this file), `.claude/worktrees/`, `CLAUDE.local.md` and `.playwright-mcp/`
 - `claude/rules/secrets-handling.md`: cut down to the behavior no permission can enforce. It no longer lists secret prefixes or describes `settings.json`, it stops suggesting commands that print part of a value, and it adds "never put a value in a command" and "never read `.env*` indirectly". `pk_live_` is no longer listed as both secret and public
 - `claude/rules/code-comments.md`: the ban on tool references is narrowed to trackers and collaboration tools (Jira, Figma, Slack, …) and ticket IDs in comments. Naming the browser, library or API a constraint comes from is explicitly fine, as the rule's own example already did
@@ -86,6 +94,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Removed
 
+- `claude/settings.json`: `effortLevel`, which Claude Code ignores in user settings for Opus 5.5 and newer, `skipAutoPermissionPrompt`, a no-op since v2.1.353, and `feedbackDrafts`, whose feature was removed
 - `claude/settings.json`: the `pnpx modern-web-guidance@latest` allow rule, and its `claude/skills/modern-web-guidance` link from `.gitignore`. The skill is no longer installed globally; projects that use it install it with the `skills` CLI and allowlist its CLI in their own settings
 - `claude/rules/barrel-files.md` and `claude/rules/esm-exports.md`: the two JS/TS import and export rules, dropped for now. Their examples contradicted each other, and a linter can only enforce part of them
 - `claude/settings.json`: the `superpowers` plugin, and `docs/superpowers/` from `git/.gitignore_global`, which only existed for its specs and plans
