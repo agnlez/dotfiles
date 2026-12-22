@@ -23,8 +23,7 @@ repos:
   - repo: builtin
     hooks:
       # Enforces .claude/rules/machine-agnostic.md: no home directory with a
-      # real username, on macOS, Linux or Windows. Placeholders such as
-      # /Users/<name>/ don't match.
+      # real username. Placeholders such as /Users/<name>/ don't match.
       - id: deny-pattern
         name: no hardcoded user home paths
-        args: [--ignore-case, '(/Users/|/home/|\b[a-z]:[\\/]+Users[\\/]+)[\w.-]']
+        args: [--ignore-case, '(/Users/|/home/)[\w.-]']

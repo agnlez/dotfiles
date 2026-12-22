@@ -13,42 +13,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `CLAUDE.md`: the command that runs this repo's checks
 - `claude/settings.json`: `ask` also covers the claude.ai Atlassian connector's write tools, `git stash drop/clear`, `git restore`, `git checkout .`, and every form of `git clean` and `git reset --hard`. The Atlassian rules only named the plugin's tools, so writes through the connector ran unprompted
 - `.gitignore`: the machine-local Orca skill links, and `claude/settings.json.bak`
-- `claude/skills-lock.json`: the third-party skills to install, pinned to a commit and hash in the `skills` CLI's own lockfile format. `install.sh` and `install.ps1` link it to `~/skills-lock.json` and restore it with `npx skills install`, outside the repo, so the skills' files aren't tracked here. It holds `mole` (`tw93/Mole`), for the Mole maintenance CLI (`mo`), and `use-railway` (`railwayapp/railway-skills`), for operating Railway projects. `docs/structure.md` explains how to add and update skills
+- `claude/skills-lock.json`: the third-party skills to install, pinned to a commit and hash in the `skills` CLI's own lockfile format. `install.sh` links it to `~/skills-lock.json` and restores it with `npx skills install`, outside the repo, so the skills' files aren't tracked here. It holds `mole` (`tw93/Mole`), for the Mole maintenance CLI (`mo`), and `use-railway` (`railwayapp/railway-skills`), for operating Railway projects. `docs/structure.md` explains how to add and update skills
 - `claude/settings.md`: the rationale for every permission group, plugin, hook, and session setting in `claude/settings.json`, which can't hold comments. Reasons come from this changelog and commit bodies; settings with no recorded reason say only what they do. `claude/CLAUDE.md` asks for it to be updated alongside `settings.json`, and `claude/README.md` and `docs/structure.md` link to it
-- `claude/mcp-servers.json`: the user-scope MCP servers (Chrome DevTools, Next.js DevTools, Playwright, Railway). `install.sh` and `install.ps1` register each one with `claude mcp`, replacing any existing server of the same name, since `~/.claude.json` is runtime state and can't be tracked. The README's manual `claude mcp add` steps are gone.
-- `install.sh` and `install.ps1` link each global skill in `~/.agents/skills` (installed with `npx skills add -g`) into `~/.claude/skills` by absolute path, replacing the `skills` CLI's relative links, which break because `~/.claude/skills` points into this repo. Skills tracked in `claude/skills/` under the same name are left alone.
-- `install.ps1`: the Windows installer, the counterpart of `install.sh`, for PowerShell 7.
-  - It checks that symlinks can be created (Developer Mode) and that winget is present.
-  - It installs the winget and scoop lists (`--no-upgrade`, so reruns skip installed packages), the PSFzf module, Node via fnm and Claude Code.
-  - It sets `PNPM_HOME` and prepends `~/.local/bin` and pnpm's bin directory to the user `PATH`, writing the raw registry value so existing `%VAR%` entries stay unexpanded and broadcasting the change to running apps.
-  - It symlinks every shared and Windows config, backing up what's already there, and creates `~/.gitconfig.local` from the template.
-  - It ends by warning when Windows Terminal's `profiles.defaults` sets `colorScheme` or `font`, which would hide the fragment's.
-  - `-WhatIf` previews everything without changing anything.
-- `.github/workflows/lint.yml`: `psscriptanalyzer` and `shellcheck` jobs for the PowerShell scripts and for `install.sh`, `claude/statusline.sh` and `bin/docker`, which no test runs. `PSScriptAnalyzerSettings.psd1` excludes `Write-Host` and `Invoke-Expression` warnings (the scripts are interactive, and the tools' shell integration is designed to be piped into it) and the BOM rule (everything requires PowerShell 7)
-- `README.md`: Windows install steps, the 1Password note about disabling the "OpenSSH Authentication Agent" service, and a Windows Terminal section
-
-- `powershell/profile.ps1` and `powershell/aliases.ps1`: the Windows counterpart of the zsh config, for PowerShell 7.
-  - PSReadLine gets inline history suggestions and a menu on Tab.
-  - fzf uses the same defaults as zsh, with PSFzf's Alt+T file picker and Alt+C directory jump.
-  - fnm with cd switching, zoxide, atuin (Ctrl+R and up arrow) and starship.
-  - The aliases are functions, since PowerShell aliases can't take arguments.
-  - The profile returns early in non-interactive sessions (`-Command`, `-File`, `-NonInteractive`), so aliases such as `ls` and `cat` never shadow built-ins in scripts or tools.
-  - A `webstorm` fallback finds the launcher under Program Files, which the installer leaves off `PATH`.
-  - Not ported: oh-my-zsh's git aliases, the per-command fzf previews, podman completions and the `docker` alias.
-- `winget/packages.json`: `winget import` list mirroring `homebrew/Brewfile`, plus PowerShell 7 and Windows Terminal. Raycast and WhatsApp come from the Microsoft Store source. Left out: macOS-only entries (`mole`, `cmux`), `portless` (no Windows package), and Podman Desktop, DBeaver, Slack and Chrome, which aren't used on Windows
-- `scoop/scoopfile.json`: `scoop import` list for what winget doesn't package, which is the Monaspace Nerd Font and the Railway CLI
-- `windows-terminal/dotfiles.json`: a Windows Terminal JSON fragment that sets up the PowerShell profile to match Ghostty.
-  - It uses Catppuccin Latte or Gruvbox Material Dark depending on the system theme (the schemes come from iTerm2-Color-Schemes, Ghostty's source).
-  - It also sets MonaspiceNe Nerd Font, an underscore cursor, `8, 4` padding and `~/dev` as the starting directory.
-  - It's a fragment because Windows Terminal rewrites `settings.json`. `profiles.defaults` there overrides fragments, so `colorScheme` and `font` have to stay out of it
-
-- `git/.gitconfig.macos` and `git/.gitconfig.windows`: per-OS git config, linked to `~/.gitconfig.os` and included before `~/.gitconfig.local`. macOS holds 1Password's `op-ssh-sign` path. Windows calls `op-ssh-sign.exe` by name (on `PATH` through its app execution alias) and uses Windows' OpenSSH (`core.sshCommand`) so git reaches 1Password's agent pipe. It also sets `core.autocrlf=input`, `core.symlinks` and `core.longpaths`. `install.sh` links the macOS file. **On the Mac, rerun `./install.sh` after pulling**: without `~/.gitconfig.os`, git has no signing program and signed commits fail
-- `git/.gitignore_global`: ignore `Thumbs.db` and `desktop.ini`, Windows Explorer's metadata files
-- `.gitattributes`: check out every file with LF on all OSes (CRLF for `.cmd`/`.bat`), overriding Git for Windows' system-wide `core.autocrlf=true`, which left shell scripts like `claude/statusline.sh` with CRLF endings that bash can't run
-- `docs/adr/`: adopt ADRs (`0001`) and record the decision to support macOS and Windows from one repo with one directory per tool and one installer per OS (`0002`)
-- `docs/structure.md`: a scope table (shared, macOS, Windows) for each tool directory, the `<file>.macos` / `<file>.windows` convention for per-OS values in shared configs, which `bin/` scripts each OS links, and the line-ending policy
+- `claude/mcp-servers.json`: the user-scope MCP servers (Chrome DevTools, Next.js DevTools, Playwright, Railway). `install.sh` registers each one with `claude mcp`, replacing any existing server of the same name, since `~/.claude.json` is runtime state and can't be tracked. The README's manual `claude mcp add` steps are gone.
+- `install.sh`: link each global skill in `~/.agents/skills` (installed with `npx skills add -g`) into `~/.claude/skills` by absolute path, replacing the `skills` CLI's relative links, which break because `~/.claude/skills` points into this repo. Skills tracked in `claude/skills/` under the same name are left alone.
+- `.github/workflows/lint.yml`: a `shellcheck` job for `install.sh`, `claude/statusline.sh` and `bin/docker`, which no test runs
+- `docs/adr/`: adopt ADRs (`0001`)
 - `.github/workflows/lint.yml`: run the prek hooks on every push to `main` and every PR, with the prek version pinned in `package.json`, so formatting and lint problems surface even when a machine has no local hook installed
-- `.pre-commit-config.yaml`: a `deny-pattern` hook that fails on home-directory paths with a real username (`/Users/…`, `/home/…`, `C:\Users\…`), enforcing the machine-agnostic rule locally and in CI
+- `.pre-commit-config.yaml`: a `deny-pattern` hook that fails on home-directory paths with a real username (`/Users/…`, `/home/…`), enforcing the machine-agnostic rule locally and in CI
 - `claude/settings.json`: enable the `vizz-maps@vizzuality` plugin, which adds Vizzuality's react-map-gl patterns (LayerManager, controls, legends, camera state) for map work
 - `claude/skills/rex/` and a `SessionStart` hook in `claude/settings.json`, both written by `rex skill setup`: the skill documents the `rex` CLI for driving Rex terminal sessions, tabs, and panes, and the hook runs `rex __internal session-start` so a Claude session inside Rex learns its session and pane IDs. The hook fails silently outside Rex or when `rex` isn't installed
 - `README.md`: a "Before wiping a machine" checklist of data that lives outside the repo (git identity files, SSH config, uncommitted changes), and install notes on the Xcode Command Line Tools prompt and the `allowed_signers` file
@@ -83,14 +55,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `claude/rules/documentation-driven-development.md`: the pre-change scan is limited to the affected area, the end-of-task acknowledgement is only required when docs changed or the checks ran, the skip condition is one that can be judged from the diff, and ADRs are proposed before creating `docs/adr/` in a project that has none
 - `claude/rules/documentation-driven-development.md`, `claude/rules/test-restraint.md`, `claude/skills/github-pull-request/SKILL.md` and `claude/README.md`: no longer name superpowers skills. The completion checks are described by moment (before claiming a task done, committing or opening a PR)
 - `claude/settings.json`: `deny` also covers `*.pem`, `*.key`, `~/.ssh/id_*` and `~/.aws/credentials`. `ask` also covers reading `~/.npmrc` (it holds registry tokens next to plain config), `rg` on a `.env*` path and environment dumps (`printenv`, `env`)
-- `README.md`: reorganize by OS.
-  - Install has macOS and Windows subsections, plus a note that both installers are safe to rerun and should be rerun after pulling.
-  - After install covers both OSes first (1Password, git identity with a per-OS way to list the agent's keys, MCP servers, apps), then macOS-only steps (Podman, Logitech mouse) and Windows-only ones (Windows Terminal).
-- `claude/rules/setup.md`: the standalone pnpm comes from Homebrew on macOS and winget on Windows
-- `git/.gitconfig`: move `gpg.ssh.program` out to the per-OS files and include `~/.gitconfig.os` before `~/.gitconfig.local`. Set `gpg.ssh.allowedSignersFile` to `~/.config/git/allowed_signers` here, since it's the same path on every machine; `git/.gitconfig.local.example` now only shows it as an optional override
-- `install.sh`: exit early with a pointer to `install.ps1` when not run on macOS, instead of failing midway on `xcode-select`
-- `.editorconfig`: use CRLF for `.cmd` and `.bat` files, matching `.gitattributes`
-- `.claude/rules/machine-agnostic.md`: cover Windows, with its home-directory paths to avoid, the PowerShell environment variables to use instead, a preference for binaries on `PATH` over install paths, and keeping per-OS values out of shared files
+- `git/.gitconfig`: set `gpg.ssh.allowedSignersFile` to `~/.config/git/allowed_signers` here, since it's the same path on every machine; `git/.gitconfig.local.example` now only shows it as an optional override
+- `install.sh`: exit early when not run on macOS, instead of failing midway on `xcode-select`
+- `.claude/rules/machine-agnostic.md`: prefer binaries on `PATH` over absolute install paths
+- `README.md`: say that the installer is safe to rerun and should be rerun after pulling, and how to list the 1Password agent's keys
 
 ### Removed
 
@@ -117,8 +85,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Claude Code MCP servers started with `npx` failed to connect in projects that pin pnpm through `devEngines.packageManager`: npm refuses to run there (`EBADDEVENGINES`), and Claude Code starts servers from the project root. They now pass `--prefix ${HOME}`, so npm reads the home directory instead. `claude/settings.json` disables the `playwright` plugin, whose `npx` command can't be changed, in favor of the server in `mcp-servers.json`, and its permission rule is now `mcp__playwright`.
-
-- `install.ps1`: set the user environment variables before installing Node and Claude Code. On a first run, Claude Code's installer checked `PATH` before `~/.local/bin` had been added and warned that it was missing
 - `starship/starship.toml`: show the Nerd Font branch and Node.js icons in the `git_branch` and `nodejs` segments, which rendered as a blank space because the glyphs were lost when the file was saved; they're now written as `\u` escapes so they can't be stripped again
 - `.claude/rules/machine-agnostic.md`: use placeholder home paths in the example of what not to hardcode, instead of a real username
 - `.editorconfig`: indent `Makefile`s with tabs, since `~/.editorconfig` applies to every project without its own and Makefile recipes require tabs; keep trailing whitespace in Markdown, matching the trailing-whitespace hook's `--markdown-linebreak-ext=md`, so two-space line breaks survive
