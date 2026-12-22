@@ -301,6 +301,30 @@ if (Get-Command claude -ErrorAction Ignore) {
   Write-Caution "claude isn't on PATH yet, skipping MCP servers."
 }
 
+# Third-party skills are pinned in skills-lock.json instead of tracked. The
+# skills CLI only restores project lockfiles, so the home directory acts as the
+# project: its .agents/skills and .claude/skills are the global ones.
+Set-Link (Join-Path $Dotfiles 'claude\skills-lock.json') (Join-Path $HOME 'skills-lock.json')
+$skillsOk = $true
+if (-not (Get-Command npx -ErrorAction Ignore) -and (Get-Command fnm -ErrorAction Ignore)) {
+  fnm env --shell powershell | Out-String | Invoke-Expression
+}
+if (Get-Command npx -ErrorAction Ignore) {
+  Write-Info 'Installing Claude Code skills...'
+  if ($PSCmdlet.ShouldProcess('claude/skills-lock.json', 'skills install')) {
+    Push-Location $HOME
+    try {
+      npx -y skills install -a claude-code --frozen-lockfile
+      if ($LASTEXITCODE -ne 0) { $skillsOk = $false }
+    } finally {
+      Pop-Location
+    }
+  }
+} else {
+  $skillsOk = $false
+  Write-Caution "npx isn't on PATH yet, skipping skills."
+}
+
 # The skills CLI's relative links break because ~/.claude/skills points into
 # this repo. Tracked skills of the same name are left alone.
 Get-ChildItem (Join-Path $HOME '.agents\skills') -Directory -ErrorAction Ignore |
@@ -318,6 +342,7 @@ Write-Success 'Done! Open a new terminal to load the updated config.'
 Write-Host ''
 if (-not $packagesOk) { Write-Caution 'Some packages failed: fix the errors above and rerun ./install.ps1.' }
 if (-not $mcpOk) { Write-Caution "Some MCP servers weren't registered: fix the errors above and rerun ./install.ps1." }
+if (-not $skillsOk) { Write-Caution "Some skills weren't installed: fix the errors above and rerun ./install.ps1." }
 Write-Caution 'Edit ~/.gitconfig.local with your git identity and signing key.'
 Write-Caution 'Commits are signed: enable the 1Password SSH agent, stop and disable the "OpenSSH Authentication Agent" service (it holds the same pipe), and create ~/.config/git/allowed_signers before committing.'
 
