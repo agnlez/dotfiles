@@ -1,7 +1,9 @@
 [gpg]
 	format = ssh
-# The signing program (op-ssh-sign) differs per OS: see ~/.gitconfig.os.
+# 1Password's signer, at its default install path. Override `program` in
+# ~/.gitconfig.local if 1Password lives elsewhere.
 [gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
 	allowedSignersFile = ~/.config/git/allowed_signers
 [core]
 	excludesFile = ~/.gitignore
@@ -49,10 +51,7 @@
 	autoCorrect = prompt
 [commit]
 	gpgsign = true
-# Last, so they override everything above, in this order:
-# - ~/.gitconfig.os: the installer links git/.gitconfig.macos or
-#   git/.gitconfig.windows here, for values that differ per OS.
-# - ~/.gitconfig.local: untracked, per-machine values (identity, overrides).
+# Last, so untracked, per-machine values (identity, overrides) override
+# everything above.
 [include]
-	path = ~/.gitconfig.os
 	path = ~/.gitconfig.local

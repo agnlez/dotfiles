@@ -6,4 +6,4 @@ When making changes to any configuration file, update `CHANGELOG.md` following t
 
 ## Checks
 
-Run `pnpm exec prek run --all-files` before committing. It covers formatting, linting and hardcoded home paths, as CI does. CI also runs shellcheck on `install.sh`, `claude/statusline.sh` and `bin/docker`, and PSScriptAnalyzer on the PowerShell scripts.
+Run `pnpm exec prek run --all-files` before committing. It covers formatting, linting and hardcoded home paths, as CI does. CI also runs shellcheck on `install.sh`, `claude/statusline.sh` and `bin/docker`.

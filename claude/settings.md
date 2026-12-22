@@ -10,10 +10,6 @@ The default mode is `auto` (`permissions.defaultMode`): a classifier reviews com
 
 That makes each group do a different job. An allow rule skips the classifier, so only commands that can't lose work or run arbitrary code are allowed. An ask rule prompts in every mode, including `bypassPermissions`, where ask and deny rules are the only checks left. Orca starts Claude in that mode unless Settings > Agents in Orca says otherwise.
 
-### Bash only
-
-The rules cover the Bash tool only. Bash rules don't apply to commands Claude Code runs through its PowerShell tool on Windows, but PowerShell isn't used with Claude Code here, so the rules don't have `PowerShell(...)` twins. If that changes, the ask rules need twins first: without them, the guardrails don't cover the PowerShell tool at all.
-
 ### Allow
 
 | Group                                                                                                                                  | Why                                                                                                                                                                                  |
