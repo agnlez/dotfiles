@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `claude/settings.json`: `ask` covers the `git -C <dir>` form of every destructive git rule, and the flags that let an allowed command run a program or write a file (`rg --pre`, `bat --pager`, `git --upload-pack`, `git --output`)
 - `claude/CLAUDE.md`: a "Scope and checking" section that keeps Claude to the request and caps routine test runs, since Opus 5.6 runs more checks by default
 - `CLAUDE.md`: how to merge PRs. The repo only allows rebase merges, and GitHub drops the commit signatures when it does one, so branches are rebased and fast-forwarded locally
 - `CLAUDE.md`: the command that runs this repo's checks
@@ -87,6 +88,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `claude/settings.json`: the `.env*`, `*.pem` and `*.key` deny rules only matched under the working directory, so secrets in other projects were readable. `~/**/` rules now cover the home directory
 - `.oxfmtrc.json`: rename from `oxfmt.json`, a name oxfmt does not look for, so `printWidth: 80` was never applied. `atuin/config.toml` is reformatted as a result, and `claude/skills/js-project-setup/SKILL.md` names the right file for new projects
 - `.claude/rules/machine-agnostic.md`: drop the manual check for home paths before committing, which the `deny-pattern` hook already does
 - Claude Code MCP servers started with `npx` failed to connect in projects that pin pnpm through `devEngines.packageManager`: npm refuses to run there (`EBADDEVENGINES`), and Claude Code starts servers from the project root. They now pass `--prefix ${HOME}`, so npm reads the home directory instead. `claude/settings.json` disables the `playwright` plugin, whose `npx` command can't be changed, in favor of the server in `mcp-servers.json`, and its permission rule is now `mcp__playwright`.
