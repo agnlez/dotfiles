@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `claude/settings.json`: `.env.example` is readable, as `.env.test` already was. It documents which variables a project needs and holds no real values
 - `.claude/skills/merge-pr/` and `.claude/settings.json`: the PR merge procedure is a project skill, and `gh pr merge` is denied in this repo instead of only discouraged
 - `claude/settings.json`: `ask` covers the `git -C <dir>` form of every destructive git rule, and the flags that let an allowed command run a program or write a file (`rg --pre`, `bat --pager`, `git --upload-pack`, `git --output`)
 - `claude/CLAUDE.md`: a "Scope and checking" section that keeps Claude to the request and caps routine test runs, since Opus 5.6 runs more checks by default
