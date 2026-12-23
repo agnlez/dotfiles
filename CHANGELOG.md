@@ -47,6 +47,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Bump `@j178/prek` from 0.5.5 to 0.6.2, the oxfmt (v0.71.0 → v0.84.0) and oxlint (v1.86.0 → v1.99.0) hook revisions in `.pre-commit-config.yaml`, and `prek-action` from v3.1.0 to v3.1.3 in CI. Running all hooks on the repo produced no changes
 - Bump Node from 24.21.0 to 26.15.1 in `.node-version` (26 became the LTS line in October 2026) and the pnpm pin from 12.10.1 to 12.30.1 in `package.json`
 - `pnpm-workspace.yaml`: write `pnpm-lock.yaml` in the experimental `v13` format (`lockfile.format`), which pnpm 13 uses by default. Peer dependency upgrades change far fewer lines in it. It needs pnpm 12.19 or later, and an installed pnpm 12.10 fails on the setting before it can switch to the pinned version
 - `CLAUDE.md`: the merge steps moved to the `merge-pr` skill
