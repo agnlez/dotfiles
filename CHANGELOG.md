@@ -84,6 +84,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- `.oxfmtrc.json`: rename from `oxfmt.json`, a name oxfmt does not look for, so `printWidth: 80` was never applied. `atuin/config.toml` is reformatted as a result, and `claude/skills/js-project-setup/SKILL.md` names the right file for new projects
+- `.claude/rules/machine-agnostic.md`: drop the manual check for home paths before committing, which the `deny-pattern` hook already does
 - Claude Code MCP servers started with `npx` failed to connect in projects that pin pnpm through `devEngines.packageManager`: npm refuses to run there (`EBADDEVENGINES`), and Claude Code starts servers from the project root. They now pass `--prefix ${HOME}`, so npm reads the home directory instead. `claude/settings.json` disables the `playwright` plugin, whose `npx` command can't be changed, in favor of the server in `mcp-servers.json`, and its permission rule is now `mcp__playwright`.
 - `starship/starship.toml`: show the Nerd Font branch and Node.js icons in the `git_branch` and `nodejs` segments, which rendered as a blank space because the glyphs were lost when the file was saved; they're now written as `\u` escapes so they can't be stripped again
 - `.claude/rules/machine-agnostic.md`: use placeholder home paths in the example of what not to hardcode, instead of a real username
