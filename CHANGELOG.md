@@ -48,6 +48,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Bump Node from 24.21.0 to 26.15.1 in `.node-version` (26 became the LTS line in October 2026) and the pnpm pin from 12.10.1 to 12.30.1 in `package.json`
+- `pnpm-workspace.yaml`: write `pnpm-lock.yaml` in the experimental `v13` format (`lockfile.format`), which pnpm 13 uses by default. Peer dependency upgrades change far fewer lines in it. It needs pnpm 12.19 or later, and an installed pnpm 12.10 fails on the setting before it can switch to the pinned version
 - `CLAUDE.md`: the merge steps moved to the `merge-pr` skill
 - `claude/rules/dependency-management.md`, `claude/rules/secrets-handling.md` and `claude/skills/js-project-setup/SKILL.md`: the Opus 5.6 pass the other rules already had. Fixed steps and repeated exceptions are gone, and the secrets rule says why it exists
 - `claude/CLAUDE.md` and `claude/rules/`: cut to what Claude can't infer, written as plain sentences with their reasons, for Opus 5.6. Examples, skip lists, and cross-links between files that always load together are gone

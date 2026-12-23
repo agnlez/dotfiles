@@ -1,1 +1,4 @@
 savePrefix: ""
+# Experimental before pnpm 13, which writes it by default.
+lockfile:
+  format: v13
