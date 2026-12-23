@@ -109,7 +109,8 @@
       "mcp__claude_ai_Atlassian_MCP__executeWrite",
       "mcp__claude_ai_Atlassian_MCP__executeDestructive"
     ],
-    "defaultMode": "auto"
+    "defaultMode": "auto",
+    "disableBypassPermissionsMode": "disable"
   },
   "hooks": {
     "SessionStart": [

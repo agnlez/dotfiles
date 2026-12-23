@@ -8,7 +8,9 @@ Where a setting has no recorded reason, this file only says what it does. If you
 
 The default mode is `auto` (`permissions.defaultMode`): a classifier reviews commands that no rule decides. Rules are checked first, as deny, then ask, then allow, so an ask rule takes precedence over a broader allow rule.
 
-That makes each group do a different job. An allow rule skips the classifier, so only commands that can't lose work or run arbitrary code are allowed. An ask rule prompts in every mode, including `bypassPermissions`, where ask and deny rules are the only checks left. Orca starts Claude in that mode unless Settings > Agents in Orca says otherwise.
+That makes each group do a different job. An allow rule skips the classifier, so only commands that can't lose work or run arbitrary code are allowed. An ask rule prompts in every mode.
+
+`disableBypassPermissionsMode` turns off `bypassPermissions`, where the classifier never runs and ask and deny rules are almost the only checks left. Claude Code then ignores `--dangerously-skip-permissions`, which Orca passes when its agent permission is "Full access", and starts in the default mode instead.
 
 ### Allow
 
