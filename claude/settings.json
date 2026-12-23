@@ -158,6 +158,7 @@
       "effortLevel": "high"
     }
   },
+  "syncClaudeAiSkills": false,
   "tui": "fullscreen",
   "theme": "dark"
 }
