@@ -102,4 +102,4 @@ git config blame.ignoreRevsFile .git-blame-ignore-revs     # skip the bulk-forma
 
 The same hooks run in CI on every push to `main` and every PR (`.github/workflows/lint.yml`), using the prek version pinned in `package.json`. A second CI job runs shellcheck on the scripts that no test runs: `install.sh`, `claude/statusline.sh` and `bin/docker`. Since commits go straight to `main`, CI flags a problem after the push rather than blocking it; the local hook is still the first line of defence.
 
-`fnm` reads `.node-version` (Node 24); the standalone pnpm binary (from Homebrew) reads `devEngines.packageManager` in `package.json` (pnpm 12) and auto-switches to the pinned version.
+`fnm` reads `.node-version` (Node 26); the standalone pnpm binary (from Homebrew) reads `devEngines.packageManager` in `package.json` (pnpm 12) and auto-switches to the pinned version.
