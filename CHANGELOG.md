@@ -89,6 +89,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - `claude/settings.json`: the `.env*`, `*.pem` and `*.key` deny rules only matched under the working directory, so secrets in other projects were readable. `~/**/` rules now cover the home directory
+- `claude/settings.json`: set `attribution.sessionUrl` to `false`. Emptying `commit` and `pr` left the session link on in Remote Control sessions
 - `.oxfmtrc.json`: rename from `oxfmt.json`, a name oxfmt does not look for, so `printWidth: 80` was never applied. `atuin/config.toml` is reformatted as a result, and `claude/skills/js-project-setup/SKILL.md` names the right file for new projects
 - `.claude/rules/machine-agnostic.md`: drop the manual check for home paths before committing, which the `deny-pattern` hook already does
 - Claude Code MCP servers started with `npx` failed to connect in projects that pin pnpm through `devEngines.packageManager`: npm refuses to run there (`EBADDEVENGINES`), and Claude Code starts servers from the project root. They now pass `--prefix ${HOME}`, so npm reads the home directory instead. `claude/settings.json` disables the `playwright` plugin, whose `npx` command can't be changed, in favor of the server in `mcp-servers.json`, and its permission rule is now `mcp__playwright`.
