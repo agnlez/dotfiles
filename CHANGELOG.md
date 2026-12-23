@@ -9,6 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `.claude/skills/merge-pr/` and `.claude/settings.json`: the PR merge procedure is a project skill, and `gh pr merge` is denied in this repo instead of only discouraged
 - `claude/settings.json`: `ask` covers the `git -C <dir>` form of every destructive git rule, and the flags that let an allowed command run a program or write a file (`rg --pre`, `bat --pager`, `git --upload-pack`, `git --output`)
 - `claude/CLAUDE.md`: a "Scope and checking" section that keeps Claude to the request and caps routine test runs, since Opus 5.6 runs more checks by default
 - `CLAUDE.md`: how to merge PRs. The repo only allows rebase merges, and GitHub drops the commit signatures when it does one, so branches are rebased and fast-forwarded locally
@@ -45,6 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- `CLAUDE.md`: the merge steps moved to the `merge-pr` skill
 - `claude/CLAUDE.md` and `claude/rules/`: cut to what Claude can't infer, written as plain sentences with their reasons, for Opus 5.6. Examples, skip lists, and cross-links between files that always load together are gone. `secrets-handling.md` and `dependency-management.md` are unchanged
 - `claude/templates/rule.md`: a short scaffold that asks whether the rule is needed, replacing the sectioned one that made every rule long
 - `claude/skills/github-pull-request/SKILL.md`: rewritten without the flowchart and the repeated mistakes table. It asks before renaming a pushed branch, as `branch-names.md` does, and uses placeholders instead of shell variables, which don't survive between Bash calls
