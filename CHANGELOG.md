@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 
 - `claude/CLAUDE.md`: a "Scope and checking" section that keeps Claude to the request and caps routine test runs, since Opus 5.6 runs more checks by default
+- `CLAUDE.md`: how to merge PRs. The repo only allows rebase merges, and GitHub drops the commit signatures when it does one, so branches are rebased and fast-forwarded locally
 - `CLAUDE.md`: the command that runs this repo's checks
 - `claude/settings.json`: `ask` also covers the claude.ai Atlassian connector's write tools, `git stash drop/clear`, `git restore`, `git checkout .`, and every form of `git clean` and `git reset --hard`. The Atlassian rules only named the plugin's tools, so writes through the connector ran unprompted
 - `.gitignore`: the machine-local Orca skill links, and `claude/settings.json.bak`
