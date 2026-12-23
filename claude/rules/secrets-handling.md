@@ -3,7 +3,9 @@
 **Treat anything that looks like a secret as one, wherever it lives.
 Reason about secrets by name and purpose, never by value.** Permission
 rules in `settings.json` block direct reads of `.env*` and key files;
-this rule covers the behavior no permission can enforce.
+this rule covers the behavior no permission can enforce. A value that
+reaches the chat or a command line also ends up in transcripts, shell
+history and process lists, where nobody can take it back.
 
 ## Rules
 

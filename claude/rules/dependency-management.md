@@ -4,11 +4,7 @@ When changing dependencies (adding, bumping, migrating), follow these defaults b
 
 ## Migrations
 
-Prefer official codemods over manually rewriting code.
-
-1. Search for an official migration guide and codemod (e.g. `@next/codemod`, `react-codemod`, `@biomejs/biome migrate`)
-2. Run the codemod when one exists
-3. Only write custom migration steps for gaps the codemod doesn't cover
+Look for the official migration guide and codemod first (e.g. `@next/codemod`, `react-codemod`, `@biomejs/biome migrate`), and hand-write only the steps the codemod doesn't cover. Codemods handle edge cases that a manual rewrite misses.
 
 ## Peer dependency compatibility
 

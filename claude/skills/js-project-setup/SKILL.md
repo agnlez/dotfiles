@@ -5,13 +5,11 @@ description: Use when starting a greenfield JS/TS project — scaffolding a new 
 
 # JS/TS project setup
 
-When starting a greenfield JS/TS project — no existing `package.json`, or an explicit request to start from scratch — use the following defaults unless the user specifies otherwise. In existing projects, follow what the project already uses; don't migrate established choices to match these defaults.
-
-If a higher-priority instruction (managed CLAUDE.md, project conventions, explicit user request) overrides any pick here, follow the override and flag the substitution to the user.
+Use these defaults for a new project unless the user or a higher-priority instruction picks something else; then follow that and mention the substitution. If the project already has tooling, keep it: don't migrate it to match these defaults.
 
 ## Package manager and Node
 
-- **Package manager**: pnpm as a standalone binary (installed with Homebrew). Do **not** use Corepack — Node.js stopped bundling it from v25 onward (Node 24 is the last line that ships it), and under Corepack pnpm v12 (the Rust rewrite) goes through a Node-run launcher that fetches the native binary on first use, adding startup overhead. pnpm itself still supports Corepack; the reason to avoid it is Node's removal, not pnpm's. In Dockerfiles, install the pinned version with `npm i -g "pnpm@$(node -p "require('./package.json').devEngines.packageManager.version")"` instead of `corepack enable pnpm` (for a top-level `packageManager` pin: `npm i -g "$(node -p "require('./package.json').packageManager")"`). Pin the version per project via `devEngines.packageManager` in `package.json`:
+- **Package manager**: pnpm as a standalone binary (installed with Homebrew). Don't use Corepack — Node.js stopped bundling it from v25 onward (Node 24 is the last line that ships it), and under Corepack pnpm v12 (the Rust rewrite) goes through a Node-run launcher that fetches the native binary on first use, adding startup overhead. pnpm itself still supports Corepack; the reason to avoid it is Node's removal, not pnpm's. In Dockerfiles, install the pinned version with `npm i -g "pnpm@$(node -p "require('./package.json').devEngines.packageManager.version")"` instead of `corepack enable pnpm` (for a top-level `packageManager` pin: `npm i -g "$(node -p "require('./package.json').packageManager")"`). Pin the version per project via `devEngines.packageManager` in `package.json`:
 
   ```json
   "devEngines": {
@@ -21,7 +19,7 @@ If a higher-priority instruction (managed CLAUDE.md, project conventions, explic
 
   Set `version` from `pnpm -v` at scaffold time. The standalone binary detects the pin and auto-switches to (downloading if needed) that exact version for every clone. Commit `pnpm-lock.yaml`. In existing projects that still pin via the top-level `"packageManager"` field, the standalone binary honors it too — no urgent migration needed.
 
-- **Node version**: latest LTS, pinned in `.node-version` (portable across fnm, volta, asdf — preferred over `.nvmrc`).
+- **Node version**: latest LTS, pinned in `.node-version` (portable across fnm, volta, asdf — preferred over `.nvmrc`). If the project already has an `.nvmrc`, keep that and don't add a second file; fnm reads both.
 - **Version manager**: fnm — install/switch with `fnm install --lts` and `fnm use`. With `--use-on-cd` set, `.node-version` is honored automatically on directory entry.
 - **`pnpm-workspace.yaml` for every project** (including single-package repos): canonical home for pnpm settings. Set `savePrefix: ""` so `pnpm add` writes exact versions to `package.json`. Exact pinning across the board — no caret or tilde ranges.
 - **`"type": "module"` in `package.json`**: ESM by default. Avoids the "why is this `.js` running as CommonJS?" surprise.
@@ -39,10 +37,3 @@ If a higher-priority instruction (managed CLAUDE.md, project conventions, explic
 
 - **Vitest** as the default runner.
 - Colocate `*.test.ts` next to the code they cover. Add a `vitest.config.ts` only when defaults aren't enough (custom resolve, jsdom environment, coverage thresholds).
-
-## When this skill does not apply
-
-- The project already has tooling — follow the project's lockfile, scripts, and config. Don't migrate.
-- The project pins Node via `.nvmrc` instead of `.node-version` — read from `.nvmrc`, don't add a duplicate `.node-version` file. Drive with fnm either way (it reads both).
-- The user asks for a specific tool — the user wins.
-- A higher-priority instruction overrides a pick here — follow the override and surface the change to the user.

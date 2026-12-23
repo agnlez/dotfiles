@@ -47,7 +47,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - `CLAUDE.md`: the merge steps moved to the `merge-pr` skill
-- `claude/CLAUDE.md` and `claude/rules/`: cut to what Claude can't infer, written as plain sentences with their reasons, for Opus 5.6. Examples, skip lists, and cross-links between files that always load together are gone. `secrets-handling.md` and `dependency-management.md` are unchanged
+- `claude/rules/dependency-management.md`, `claude/rules/secrets-handling.md` and `claude/skills/js-project-setup/SKILL.md`: the Opus 5.6 pass the other rules already had. Fixed steps and repeated exceptions are gone, and the secrets rule says why it exists
+- `claude/CLAUDE.md` and `claude/rules/`: cut to what Claude can't infer, written as plain sentences with their reasons, for Opus 5.6. Examples, skip lists, and cross-links between files that always load together are gone
 - `claude/templates/rule.md`: a short scaffold that asks whether the rule is needed, replacing the sectioned one that made every rule long
 - `claude/skills/github-pull-request/SKILL.md`: rewritten without the flowchart and the repeated mistakes table. It asks before renaming a pushed branch, as `branch-names.md` does, and uses placeholders instead of shell variables, which don't survive between Bash calls
 - `claude/settings.json`: `allow` no longer covers `git push`, `branch`, `checkout`, `stash`, `rebase` and `config`, `pnpm`, `npm`, `gh` or `fd`. An allow rule skips auto mode's classifier, and these can lose work, publish it or run arbitrary code
@@ -92,6 +93,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - `claude/settings.json`: the `.env*`, `*.pem` and `*.key` deny rules only matched under the working directory, so secrets in other projects were readable. `~/**/` rules now cover the home directory
 - `claude/settings.json`: set `attribution.sessionUrl` to `false`. Emptying `commit` and `pr` left the session link on in Remote Control sessions
+- `claude/README.md`: correct the paths shown for `skills/`, `templates/` and `CLAUDE.md`
 - `.oxfmtrc.json`: rename from `oxfmt.json`, a name oxfmt does not look for, so `printWidth: 80` was never applied. `atuin/config.toml` is reformatted as a result, and `claude/skills/js-project-setup/SKILL.md` names the right file for new projects
 - `.claude/rules/machine-agnostic.md`: drop the manual check for home paths before committing, which the `deny-pattern` hook already does
 - Claude Code MCP servers started with `npx` failed to connect in projects that pin pnpm through `devEngines.packageManager`: npm refuses to run there (`EBADDEVENGINES`), and Claude Code starts servers from the project root. They now pass `--prefix ${HOME}`, so npm reads the home directory instead. `claude/settings.json` disables the `playwright` plugin, whose `npx` command can't be changed, in favor of the server in `mcp-servers.json`, and its permission rule is now `mcp__playwright`.
